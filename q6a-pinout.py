@@ -343,7 +343,7 @@ def format_pin_line(left_pin: int, right_pin: int, gpio_info: Dict) -> str:
     right_pin_str = f"{Colors.BOLD}[{right_pin:>2}]{Colors.RESET}"
 
     # Left side fixed width 50, right-aligned
-    left_width = 50
+    left_width = 32
     left_visual = visual_len(left_text)
     left_padding = " " * max(0, left_width - left_visual)
 
@@ -390,12 +390,12 @@ def print_pinout(gpio_info: Dict):
     print(
         f"{Colors.BOLD}{'Format: (function) GPIO_name [PIN#] [PIN#] GPIO_name (function)'}{Colors.RESET}"
     )
-    print(f"{'-' * 120}")
+    print(f"{'-' * 80}")
 
     for i in range(1, 40, 2):
         print(format_pin_line(i, i + 1, gpio_info))
 
-    print(f"{'-' * 120}\n")
+    print(f"{'-' * 80}\n")
 
 
 def get_system_info() -> Dict[str, str]:
