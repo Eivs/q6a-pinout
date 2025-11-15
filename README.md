@@ -35,10 +35,71 @@ sudo apt install gpiod python3 -y
 Run the script directly:
 
 ```bash
+# Display GPIO pinout only (default)
+./q6a-pinout.py
+
+# Display system information and GPIO pinout
+./q6a-pinout.py -s
+# or
+./q6a-pinout.py --sysinfo
+
+# Show help
+./q6a-pinout.py -h
+```
+
+### Command Line Options
+
+- `-s, --sysinfo`: Show system information (OS, CPU, memory, etc.)
+
+## Example Output
+
+### Default Output (GPIO pinout only)
+
+```bash
 ./q6a-pinout.py
 ```
 
-## Example Output
+```
+================================================================================
+                    Radxa Dragon Q6A - 40-Pin GPIO Header
+================================================================================
+
+Pin Type Legend:
+  ● 5V Power    ● 3.3V Power    ● Ground (GND)
+  ● I2C         ● SPI           ● UART
+  ● PWM/I2S     ● GPIO          ● Used
+
+Pin Layout:
+Format: (function) GPIO_name [PIN#] [PIN#] GPIO_name (function)
+--------------------------------------------------------------------------------
+                            3.3V    [ 1] [ 2]    5V
+   (UART6_CTS, I2C6_SDA) GPIO_24    [ 3] [ 4]    5V
+   (UART6_RFR, I2C6_SCL) GPIO_25    [ 5] [ 6]    GND
+         (PRI_MI2S_MCLK) GPIO_96    [ 7] [ 8]    GPIO_22 (UART5_TX, SPI5_SCLK)
+                             GND    [ 9] [10]    GPIO_23 (UART5_RX, SPI5_CS_0)
+   (UART7_RFR, I2C7_SCL) GPIO_29    [11] [12]    GPIO_97 (MI2S0_SCK)
+    (UART0_CTS, I2C0_SDA) GPIO_0    [13] [14]    GND
+    (UART0_RFR, I2C0_SCL) GPIO_1    [15] [16]    GPIO_26 (UART6_TX, SPI6_SCLK)
+                            3.3V    [17] [18]    GPIO_27 (UART6_RX, SPI6_CS_0)
+ (UART12_RFR, I2C12_SCL) GPIO_49    [19] [20]    GND
+ (UART12_CTS, I2C12_SDA) GPIO_48    [21] [22]    GPIO_57 (UART14_RFR, I2C14_SCL)
+ (UART12_TX, SPI12_SCLK) GPIO_50    [23] [24]    GPIO_51 (UART12_RX, SPI12_CS_0)
+                             GND    [25] [26]    GPIO_55 (UART13_RX, SPI13_CS_0)
+    (UART2_CTS, I2C2_SDA) GPIO_8    [27] [28]    GPIO_9 (UART2_RFR, I2C2_SCL)
+   (UART7_RX, SPI7_CS_0) GPIO_31    [29] [30]    GND
+   (UART7_CTS, I2C7_SDA) GPIO_28    [31] [32]    GPIO_30 (UART7_TX, SPI7_SCLK)
+ (UART14_CTS, I2C14_SDA) GPIO_56    [33] [34]    GND
+             (MI2S0_WS) GPIO_100    [35] [36]    GPIO_59 (UART14_RX, SPI14_CS_0)
+ (UART14_TX, SPI14_SCLK) GPIO_58    [37] [38]    GPIO_98 (MI2S0_DATA0)
+                             GND    [39] [40]    GPIO_99 (MI2S0_DATA1)
+--------------------------------------------------------------------------------
+```
+
+### Output with --sysinfo flag
+
+```bash
+./q6a-pinout.py --sysinfo
+```
 
 ```
 System Information:
@@ -54,25 +115,7 @@ System Information:
   Disk (/): 11.75 GiB / 234.32 GiB (5%) - ext4
   Local IP (wlan0): 10.0.0.52/24
   Locale: en_US.UTF-8
-
-================================================================================
-                    Radxa Dragon Q6A - 40-Pin GPIO Header
-================================================================================
-
-Pin Type Legend:
-  ● 5V Power    ● 3.3V Power    ● Ground (GND)
-  ● I2C         ● SPI           ● UART
-  ● PWM/I2S     ● GPIO          ● Used
-
-Pin Layout:
-Format: (function) GPIO_name [PIN#] [PIN#] GPIO_name (function)
-------------------------------------------------------------------------------------------------------------------------
-                                   3.3V    [ 1] [ 2]    5V
-          (UART6_CTS, I2C6_SDA) GPIO_24    [ 3] [ 4]    5V
-          (UART6_RFR, I2C6_SCL) GPIO_25    [ 5] [ 6]    GND
-                (PRI_MI2S_MCLK) GPIO_96    [ 7] [ 8]    GPIO_22 (UART5_TX, SPI5_SCLK)
-                                    GND    [ 9] [10]    GPIO_23 (UART5_RX, SPI5_CS_0)
-...
+......
 ```
 
 ## GPIO Command Reference

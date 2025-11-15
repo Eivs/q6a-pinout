@@ -4,6 +4,7 @@ Radxa Q6A GPIO Pinout Tool
 Display Radxa Q6A 40-pin GPIO header information, similar to Raspberry Pi's pinout tool
 """
 
+import argparse
 import re
 import subprocess
 import sys
@@ -704,6 +705,20 @@ def print_gpio_details(gpio_info: Dict):
 
 def main():
     """Main function"""
+    # Parse command line arguments
+    parser = argparse.ArgumentParser(
+        description="Display Radxa Q6A 40-pin GPIO header information",
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+    )
+    parser.add_argument(
+        "-s",
+        "--sysinfo",
+        action="store_true",
+        help="显示系统信息 (Show system information)",
+    )
+
+    args = parser.parse_args()
+
     try:
         # Check if running on Q6A device
         if not run_command(["which", "gpioinfo"]):
@@ -715,8 +730,9 @@ def main():
             # Get GPIO status
             gpio_info = get_gpio_info()
 
-        # Display system information
-        print_system_info()
+        # Display system information only if --sysinfo flag is provided
+        if args.sysinfo:
+            print_system_info()
 
         # Display pin layout
         print_pinout(gpio_info)
