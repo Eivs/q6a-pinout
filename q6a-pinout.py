@@ -365,7 +365,7 @@ def print_legend():
     """Print legend"""
     print(f"\n{Colors.BOLD}{'Pin Type Legend:'}{Colors.RESET}")
     print(
-        f"  {Colors.POWER_5V}●{Colors.RESET} 5V Power    "
+        f"  {Colors.POWER_5V}●{Colors.RESET} 5V Power   "
         f"{Colors.POWER_3V3}●{Colors.RESET} 3.3V Power  "
         f"{Colors.GND}●{Colors.RESET} Ground (GND)"
     )
