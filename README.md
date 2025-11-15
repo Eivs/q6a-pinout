@@ -12,12 +12,12 @@ A terminal-based pinout tool for the Radxa Dragon Q6A, similar to Raspberry Pi's
   - 🔵 SPI Interface (Blue)
   - 🔷 I2C Interface (Cyan)
   - 🟢 UART Serial (Green)
-  - 🟣 PWM/I2S (Purple)
+  - 🟣 MI2S (Purple)
   - ⚪ General Purpose GPIO (White)
   - 🟠 Used Pins (Orange)
 - 📊 **Real-time GPIO Status** - Shows whether pins are in use and their current state
-- 💻 **System Information** - Displays CPU, memory, OS, and more
-- 🔍 **Function Description** - Shows supported functions for each pin (UART/SPI/I2C/I3C/I2S)
+- 💻 **System Information** - Displays CPU, memory, OS, and more (use `-s` flag)
+- 🔍 **Function Description** - Shows supported functions for each pin with color-coded function names
 
 ## Installation
 
@@ -65,9 +65,9 @@ Run the script directly:
 ================================================================================
 
 Pin Type Legend:
-  ● 5V Power    ● 3.3V Power    ● Ground (GND)
-  ● I2C         ● SPI           ● UART
-  ● PWM/I2S     ● GPIO          ● Used
+  ● 5V Power   ● 3.3V Power  ● Ground (GND)
+  ● I2C        ● SPI         ● UART
+  ● MI2S       ● GPIO        ● Used
 
 Pin Layout:
 Format: (function) GPIO_name [PIN#] [PIN#] GPIO_name (function)

@@ -23,7 +23,7 @@ class Colors:
     SPI = "\033[94m"  # Blue - SPI
     I2C = "\033[96m"  # Cyan - I2C
     UART = "\033[92m"  # Green - UART
-    PWM = "\033[95m"  # Purple - PWM/MI2S
+    MI2S = "\033[95m"  # Purple - MI2S
     GPIO = "\033[97m"  # White - GPIO
 
     # Status colors
@@ -277,11 +277,25 @@ def get_pin_color(
         elif any("UART" in f for f in functions):
             return Colors.UART
         elif any("MI2S" in f or "PWM" in f for f in functions):
-            return Colors.PWM
+            return Colors.MI2S
 
         return Colors.GPIO
 
     return Colors.RESET
+
+
+def colorize_function(func: str) -> str:
+    """Add color to function name based on its type"""
+    if "UART" in func:
+        return f"{Colors.UART}{func}{Colors.RESET}"
+    elif "I2C" in func or "I3C" in func:
+        return f"{Colors.I2C}{func}{Colors.RESET}"
+    elif "SPI" in func:
+        return f"{Colors.SPI}{func}{Colors.RESET}"
+    elif "MI2S" in func or "PWM" in func:
+        return f"{Colors.MI2S}{func}{Colors.RESET}"
+    else:
+        return func
 
 
 def format_pin_line(left_pin: int, right_pin: int, gpio_info: Dict) -> str:
@@ -304,11 +318,14 @@ def format_pin_line(left_pin: int, right_pin: int, gpio_info: Dict) -> str:
 
     # Build left side
     left_name = left_def["name"]
-    left_funcs = ", ".join(left_def["functions"][:2]) if left_def["functions"] else ""
+    left_funcs_raw = left_def["functions"][:2] if left_def["functions"] else []
+
+    # Colorize each function separately
+    left_funcs_colored = ", ".join([colorize_function(f) for f in left_funcs_raw]) if left_funcs_raw else ""
 
     # Left: (function) GPIO_name [status]
-    if left_funcs:
-        left_text = f"({left_funcs}) {left_color}{Colors.BOLD}{left_name}{Colors.RESET}"
+    if left_funcs_colored:
+        left_text = f"({left_funcs_colored}) {left_color}{Colors.BOLD}{left_name}{Colors.RESET}"
     else:
         left_text = f"{left_color}{Colors.BOLD}{left_name}{Colors.RESET}"
 
@@ -321,9 +338,10 @@ def format_pin_line(left_pin: int, right_pin: int, gpio_info: Dict) -> str:
 
     # Build right side
     right_name = right_def["name"]
-    right_funcs = (
-        ", ".join(right_def["functions"][:2]) if right_def["functions"] else ""
-    )
+    right_funcs_raw = right_def["functions"][:2] if right_def["functions"] else []
+
+    # Colorize each function separately
+    right_funcs_colored = ", ".join([colorize_function(f) for f in right_funcs_raw]) if right_funcs_raw else ""
 
     # Right: GPIO_name [status] (function)
     right_text = f"{right_color}{Colors.BOLD}{right_name}{Colors.RESET}"
@@ -336,8 +354,8 @@ def format_pin_line(left_pin: int, right_pin: int, gpio_info: Dict) -> str:
             right_text += f" {Colors.USED}[{consumer}]{Colors.RESET}"
 
     # Add function description
-    if right_funcs:
-        right_text += f" ({right_funcs})"
+    if right_funcs_colored:
+        right_text += f" ({right_funcs_colored})"
 
     # PIN numbers (bold)
     left_pin_str = f"{Colors.BOLD}[{left_pin:>2}]{Colors.RESET}"
@@ -375,7 +393,7 @@ def print_legend():
         f"{Colors.UART}●{Colors.RESET} UART"
     )
     print(
-        f"  {Colors.PWM}●{Colors.RESET} PWM/I2S    "
+        f"  {Colors.MI2S}●{Colors.RESET} MI2S       "
         f"{Colors.GPIO}●{Colors.RESET} GPIO        "
         f"{Colors.USED}●{Colors.RESET} Used"
     )
